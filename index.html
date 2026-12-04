@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hierba del Sapo (Eryngium heterophyllum) | Guía botánica y de uso responsable</title>
+<meta name="description" content="Guía educativa sobre la hierba del sapo: ficha botánica, identificación, usos tradicionales, evidencia, preparación y precauciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========== VARIABLES Y BASE ========== */
+:root{
+  --bosque:#1f3d2b; --bosque2:#2f5a3f; --salvia:#8fa88a; --tierra:#8a4f2d; --arcilla:#c08457;
+  --crema:#f3ead7; --hueso:#fbf8f1; --tinta:#232a22; --alerta:#8e2f1e;
+  --sombra:0 10px 30px rgba(31,61,43,.12); --radio:18px;
+  --titulo:'Cormorant Garamond',Georgia,serif; --texto:'Source Sans 3',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--texto);background:var(--hueso);color:var(--tinta);line-height:1.65;font-size:1.06rem;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--tierra)}
+h1,h2,h3{font-family:var(--titulo);line-height:1.15;color:var(--bosque)}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:.5rem}
+h3{font-size:1.5rem;margin-bottom:.5rem}
+.contenedor{width:min(1140px,100% - 2rem);margin-inline:auto}
+section{padding:5rem 0}
+.alt{background:var(--crema)}
+.etiqueta{display:block;color:var(--tierra);font-weight:700;text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;margin-bottom:.4rem}
+.intro{max-width:720px;margin-bottom:2.5rem}
+:focus-visible{outline:3px solid var(--arcilla);outline-offset:3px}
+.saltar{position:absolute;left:-999px}
+.saltar:focus{left:1rem;top:1rem;z-index:300;background:#fff;padding:.5rem 1rem}
+
+/* ========== ENCABEZADO ========== */
+header{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(251,248,241,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e2d8c2}
+.barra{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:1rem}
+.logo{font-family:var(--titulo);font-size:1.5rem;font-weight:700;color:var(--bosque);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--tierra);font-style:italic}
+nav ul{display:flex;list-style:none;gap:.2rem}
+nav a{display:block;padding:.45rem .6rem;text-decoration:none;color:var(--tinta);font-weight:600;font-size:.94rem;border-radius:8px}
+nav a:hover,nav a.activo{background:var(--bosque);color:#fff}
+#menuBtn{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px}
+#menuBtn span{display:block;width:26px;height:3px;background:var(--bosque);margin:5px auto;border-radius:3px;transition:.3s}
+#menuBtn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+#menuBtn[aria-expanded="true"] span:nth-child(2){opacity:0}
+#menuBtn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* ========== PORTADA ========== */
+.hero{background:radial-gradient(circle at 85% 15%,#3d6b4c 0,transparent 45%),var(--bosque);color:var(--hueso);padding:8.5rem 0 5rem;min-height:92vh;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{color:#fff;font-size:clamp(2.7rem,7vw,4.8rem)}
+.hero h1 em{display:block;font-size:.55em;color:#e8c7a4;margin-top:.5rem}
+.hero p{margin:1.3rem 0 2rem;font-size:1.2rem;max-width:560px}
+.hero .etiqueta{color:#e8c7a4}
+.botones{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{padding:.85rem 1.5rem;border-radius:50px;text-decoration:none;font-weight:700;border:2px solid var(--crema);transition:.25s}
+.btn-lleno{background:var(--crema);color:var(--bosque)}
+.btn-linea{color:var(--crema)}
+.btn:hover{transform:translateY(-3px);background:var(--arcilla);border-color:var(--arcilla);color:#1c140e}
+.marco{position:relative;aspect-ratio:4/5;border-radius:220px 220px var(--radio) var(--radio);overflow:hidden;border:6px solid rgba(243,234,215,.25)}
+
+/* ========== IMÁGENES Y RESPALDO ========== */
+.foto{position:relative;overflow:hidden;background:linear-gradient(145deg,#31573f,#8fa88a)}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto.sin-imagen img{display:none}
+.foto.sin-imagen::after{content:"✻\A Imagen no disponible\A Eryngium";white-space:pre;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-family:var(--titulo);font-size:1.5rem}
+
+/* ========== TARJETAS Y FICHA ========== */
+.rejilla{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.tarjeta{background:#fff;border-radius:var(--radio);padding:1.6rem;box-shadow:var(--sombra);border:1px solid #ebe3d1}
+.alt .tarjeta{border-color:#e0d4ba}
+.tarjeta ul,.panel ul,.panel ol,.alerta ul{padding-left:1.2rem}
+li{margin-bottom:.4rem}
+.ficha{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:start;margin-bottom:3rem}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra)}
+th,td{text-align:left;padding:.85rem 1rem;border-bottom:1px solid #ece4d2;vertical-align:top}
+th{width:32%;background:var(--bosque);color:#fff;font-weight:600}
+.nota{border-left:5px solid var(--arcilla);background:#fff8ec;padding:1rem 1.2rem;border-radius:8px;margin-top:1.8rem}
+
+/* ========== GALERÍA ========== */
+.galeria{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem}
+figure{background:#fff;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column}
+figure button{border:0;padding:0;cursor:zoom-in;background:none;display:block}
+figure .foto{aspect-ratio:3/4}
+figure .foto img{transition:transform .5s}
+figure button:hover img{transform:scale(1.07)}
+figcaption{padding:1rem;font-size:.95rem}
+figcaption strong{display:block;font-family:var(--titulo);font-size:1.25rem;color:var(--bosque)}
+.credito{display:block;margin-top:.5rem;font-size:.82rem}
+
+/* ========== LIGHTBOX ========== */
+#visor{position:fixed;inset:0;background:rgba(12,22,15,.95);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;padding:4rem 1rem 1rem}
+#visor.abierto{display:flex}
+#visor img{max-width:100%;max-height:72vh;border-radius:10px}
+#visor p{color:var(--crema);margin-top:1rem;text-align:center;max-width:700px}
+#visor button{position:absolute;background:var(--crema);color:var(--bosque);border:0;border-radius:50%;width:46px;height:46px;font-size:1.5rem;cursor:pointer}
+#cerrar{top:1rem;right:1rem}#ant{left:.6rem;top:46%}#sig{right:.6rem;top:46%}
+
+/* ========== USOS Y EVIDENCIA ========== */
+.chip{display:inline-block;font-size:.78rem;font-weight:700;padding:.2rem .7rem;border-radius:20px;margin:0 .3rem .7rem 0}
+.trad{background:#f1dfcb;color:#6b3516}
+.pre{background:#dce9da;color:#1f4a2c}
+.neg{background:#f3d9d3;color:#7d2415}
+.tabla-scroll{overflow-x:auto;margin-top:1rem}
+.tabla-scroll table{min-width:620px}
+.tabla-scroll thead th{width:auto}
+
+/* ========== PESTAÑAS ========== */
+.pestanas{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.pestanas button{font:700 1rem var(--texto);padding:.75rem 1.3rem;border-radius:50px;border:2px solid var(--bosque);background:transparent;color:var(--bosque);cursor:pointer}
+.pestanas button[aria-selected="true"]{background:var(--bosque);color:#fff}
+.panel{background:#fff;border-radius:var(--radio);padding:clamp(1.3rem,4vw,2.5rem);box-shadow:var(--sombra)}
+.pasos{list-style:none;padding:0!important;counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin:1.3rem 0}
+.pasos li{counter-increment:p;background:var(--crema);padding:1.2rem;border-radius:14px}
+.pasos li::before{content:counter(p);display:flex;width:38px;height:38px;border-radius:50%;background:var(--tierra);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:.6rem}
+
+/* ========== PRECAUCIONES ========== */
+#precauciones{background:#f8e9e1}
+#precauciones h2,#precauciones h3{color:var(--alerta)}
+.alerta{border-top:6px solid var(--alerta)}
+.banner{background:var(--alerta);color:#fff;padding:1.2rem 1.5rem;border-radius:var(--radio);margin-bottom:1.8rem;font-weight:600}
+
+/* ========== ACORDEÓN Y GLOSARIO ========== */
+.faq{max-width:820px}
+.item{background:#fff;border-radius:14px;margin-bottom:.8rem;box-shadow:var(--sombra)}
+.item h3{margin:0}
+.item button{width:100%;display:flex;justify-content:space-between;gap:1rem;text-align:left;background:none;border:0;padding:1.1rem 1.3rem;font:700 1.07rem var(--texto);color:var(--bosque);cursor:pointer}
+.item button::after{content:"+";font-size:1.5rem;line-height:1}
+.item button[aria-expanded="true"]::after{content:"−"}
+.respuesta{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s,visibility .35s;visibility:hidden}
+.respuesta>div{overflow:hidden}
+.respuesta p{padding:0 1.3rem 1.2rem}
+.item.abierto .respuesta{grid-template-rows:1fr;visibility:visible}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem;margin-top:1.2rem}
+dl div{background:#fff;padding:1.1rem;border-radius:14px;border-left:4px solid var(--salvia)}
+dt{font-weight:700;color:var(--bosque)}
+
+/* ========== PIE ========== */
+footer{background:#142a1d;color:#e9e2d0;padding:4rem 0 2rem;font-size:.97rem}
+footer h3{color:#fff}
+footer a{color:#e8c7a4}
+footer ul{list-style:none}
+.aviso{border:2px solid var(--arcilla);border-radius:14px;padding:1.2rem;margin:2.5rem 0 1.5rem}
+
+/* ========== ANIMACIONES Y RESPONSIVO ========== */
+.js .revelar{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.js .revelar.visible{opacity:1;transform:none}
+@media(max-width:1080px){
+  #menuBtn{display:block}
+  nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--hueso);padding:1rem;box-shadow:var(--sombra);display:none;max-height:calc(100vh - 68px);overflow:auto}
+  nav ul.abierto{display:flex}
+  .no-js nav ul{display:flex;position:static;flex-direction:row;flex-wrap:wrap}
+  .galeria{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:800px){
+  .hero-grid,.ficha{grid-template-columns:1fr}
+  .marco{max-width:400px;width:100%;margin-inline:auto}
+  section{padding:3.5rem 0}
+}
+@media(max-width:520px){
+  .galeria{grid-template-columns:1fr}
+  th,td{display:block;width:100%}
+  .tabla-scroll th,.tabla-scroll td{display:table-cell;width:auto}
+  .logo{font-size:1.25rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .revelar{opacity:1;transform:none}}
+</style>
+</head>
+<body class="no-js">
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<!-- ================= ENCABEZADO ================= -->
+<header>
+  <div class="contenedor barra">
+    <a href="#inicio" class="logo">❋ Hierba <span>del Sapo</span></a>
+    <button id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav aria-label="Principal">
+      <ul id="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#ficha">Ficha</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#usos">Usos</a></li>
+        <li><a href="#preparacion">Preparación</a></li>
+        <li><a href="#precauciones">Precauciones</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+        <li><a href="#referencias">Referencias</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="principal">
+<!-- ================= PORTADA ================= -->
+<section class="hero" id="inicio">
+  <div class="contenedor hero-grid">
+    <div>
+      <span class="etiqueta">Herbolaria tradicional mexicana</span>
+      <h1>Hierba del Sapo <em>(<i>Eryngium heterophyllum</i>)</em></h1>
+      <p>Una planta espinosa de pastizales y matorrales de México, muy presente en mercados y remedios caseros. Conoce cómo identificarla, qué usos se le atribuyen, qué ha investigado la ciencia y cómo cuidarte.</p>
+      <div class="botones">
+        <a class="btn btn-lleno" href="#ficha">Ficha botánica</a>
+        <a class="btn btn-linea" href="#preparacion">Formas de uso</a>
+      </div>
+    </div>
+    <div class="foto marco">
+      <img onerror="this.parentElement.classList.add('sin-imagen')" src="https://commons.wikimedia.org/wiki/Special:FilePath/Eryngium%20heterophyllum%20MX02.jpg?width=960" alt="Fotografía de Eryngium heterophyllum, hierba del sapo">
+    </div>
+  </div>
+</section>
+
+<!-- ================= FICHA ================= -->
+<section id="ficha">
+  <div class="contenedor">
+    <span class="etiqueta">Conócela</span>
+    <h2>Ficha botánica y taxonomía</h2>
+    <p class="intro">El nombre <i>heterophyllum</i> significa «con hojas diferentes»: las de la base no se ven igual que las del tallo.</p>
+    <div class="ficha revelar">
+      <table>
+        <tbody>
+          <tr><th scope="row">Nombre común</th><td>Hierba (o yerba) del sapo, raíz del sapo, yerba del sapillo. En inglés, <span lang="en">Wright's eryngo</span> o <span lang="en">Mexican thistle</span>.</td></tr>
+          <tr><th scope="row">Nombre científico</th><td><i>Eryngium heterophyllum</i> Engelm. (1848)</td></tr>
+          <tr><th scope="row">Sinónimos</th><td><i>E. wrightii, E. altamiranoi, E. confusum, E. endlichii, E. medium</i></td></tr>
+          <tr><th scope="row">Familia</th><td><i>Apiaceae</i> (la de la zanahoria y el cilantro). Orden Apiales.</td></tr>
+          <tr><th scope="row">Origen y distribución</th><td>México y suroeste de Estados Unidos. Registrada, entre otros estados, en Aguascalientes, Chihuahua, Coahuila, Durango, Guanajuato, Guerrero, Jalisco, Michoacán, Morelos, Estado de México y Nayarit.</td></tr>
+          <tr><th scope="row">Hábitat</th><td>Climas templados, secos y semisecos, aprox. 1900–2750 m s. n. m. Pastizales, matorral xerófilo, bosques de encino y pino, y terrenos de cultivo abandonados.</td></tr>
+          <tr><th scope="row">Floración</th><td>Sobre todo de finales del verano al otoño (agosto–octubre); puede variar según la región y las lluvias.</td></tr>
+          <tr><th scope="row">Parte utilizada</th><td>Parte aérea (tallos, hojas y cabezuelas) y, en algunas tradiciones, la raíz.</td></tr>
+        </tbody>
+      </table>
+      <div class="tarjeta">
+        <h3>Clasificación</h3>
+        <ul>
+          <li><b>Reino:</b> Plantae</li>
+          <li><b>Clado:</b> Angiospermas, eudicotiledóneas</li>
+          <li><b>Orden:</b> Apiales</li>
+          <li><b>Familia:</b> Apiaceae</li>
+          <li><b>Subfamilia:</b> Saniculoideae</li>
+          <li><b>Género:</b> <i>Eryngium</i></li>
+          <li><b>Especie:</b> <i>E. heterophyllum</i></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Cómo identificarla</h3>
+    <div class="rejilla revelar">
+      <article class="tarjeta"><h3>📏 Porte</h3><p>Hierba perenne de unos 40 cm a 1 m, con raíz principal engrosada y tallos erectos, firmes, estriados y a menudo ramificados. Su follaje es lampiño, de verde grisáceo a plateado.</p></article>
+      <article class="tarjeta"><h3>🌿 Hojas basales</h3><p>Nacen cerca del suelo. Suelen ser más alargadas, rígidas y ásperas, con margen dentado y espinoso, y con bordes y nervios blanquecinos.</p></article>
+      <article class="tarjeta"><h3>✂️ Hojas caulinares</h3><p>Las del tallo son más cortas y divididas en segmentos angostos terminados en punta; las superiores carecen de pecíolo.</p></article>
+      <article class="tarjeta"><h3>⚪ Cabezuelas</h3><p>Muchas flores diminutas apretadas en cabezas ovoides, verdosas o blanco plateado, que pueden tornarse azuladas al madurar.</p></article>
+      <article class="tarjeta"><h3>✴️ Brácteas espinosas</h3><p>Cada cabezuela está rodeada por brácteas rígidas y puntiagudas, vistosas, que le dan aspecto de estrella plateada.</p></article>
+    </div>
+    <div class="nota revelar"><b>Cuidado con las confusiones.</b> Existen decenas de especies de <i>Eryngium</i> en México y <i>E. carlinae</i> también se vende como «hierba del sapo». Tampoco es un cardo verdadero (familia Asteraceae) ni el cardo santo (<i>Argemone mexicana</i>), que tiene flores de pétalos amplios, látex amarillo y puede ser tóxico. No recolectes para consumo sin la identificación de una persona experta.</div>
+  </div>
+</section>
+
+<!-- ================= GALERÍA ================= -->
+<section id="galeria" class="alt">
+  <div class="contenedor">
+    <span class="etiqueta">Mírala de cerca</span>
+    <h2>Galería</h2>
+    <p class="intro">Toca una imagen para ampliarla. Los autores y licencias se consultan en la ficha de cada archivo en Wikimedia Commons.</p>
+    <div class="galeria revelar">
+      <figure>
+        <button type="button" aria-label="Ampliar fotografía 1"><div class="foto"><img onerror="this.parentElement.classList.add('sin-imagen')" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Eryngium%20heterophyllum%20MX02.jpg?width=800" alt="Eryngium heterophyllum, primera vista fotográfica"></div></button>
+        <figcaption><strong>La planta · vista 1</strong><i>E. heterophyllum</i>. Observa el porte y el tono general del follaje.<a class="credito" href="https://commons.wikimedia.org/wiki/File:Eryngium_heterophyllum_MX02.jpg" target="_blank" rel="noopener">Autor y licencia ↗</a></figcaption>
+      </figure>
+      <figure>
+        <button type="button" aria-label="Ampliar fotografía 2"><div class="foto"><img onerror="this.parentElement.classList.add('sin-imagen')" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Eryngium%20heterophyllum%20MX03.jpg?width=800" alt="Eryngium heterophyllum, segunda vista fotográfica"></div></button>
+        <figcaption><strong>La planta · vista 2</strong><i>E. heterophyllum</i>. Busca las puntas espinosas y la disposición de sus estructuras.<a class="credito" href="https://commons.wikimedia.org/wiki/File:Eryngium_heterophyllum_MX03.jpg" target="_blank" rel="noopener">Autor y licencia ↗</a></figcaption>
+      </figure>
+      <figure>
+        <button type="button" aria-label="Ampliar fotografía 3"><div class="foto"><img onerror="this.parentElement.classList.add('sin-imagen')" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Eryngium%20heterophyllum%20MX04.jpg?width=800" alt="Eryngium heterophyllum, tercera vista fotográfica"></div></button>
+        <figcaption><strong>La planta · vista 3</strong><i>E. heterophyllum</i>. Compara hojas, tallos y cabezuelas con la descripción.<a class="credito" href="https://commons.wikimedia.org/wiki/File:Eryngium_heterophyllum_MX04.jpg" target="_blank" rel="noopener">Autor y licencia ↗</a></figcaption>
+      </figure>
+      <figure>
+        <button type="button" aria-label="Ampliar fotografía de una cabezuela del género Eryngium"><div class="foto"><img onerror="this.parentElement.classList.add('sin-imagen')" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bloeiwijze%20van%20een%20Kruisdistel%20%28Eryngium%29.%2021-07-2023.%20%28actm.%29%2001.jpg?width=800" alt="Detalle de la inflorescencia de una planta del género Eryngium, especie distinta a la hierba del sapo"></div></button>
+        <figcaption><strong>Detalle de cabezuela del género</strong>Es <i>otra especie</i> de <i>Eryngium</i>; ilustra las flores agrupadas y brácteas, no sirve para identificar la hierba del sapo.<a class="credito" href="https://commons.wikimedia.org/wiki/File:Bloeiwijze_van_een_Kruisdistel_(Eryngium)._21-07-2023._(actm.)_01.jpg" target="_blank" rel="noopener">Autor y licencia ↗</a></figcaption>
+      </figure>
+      <figure>
+        <button type="button" aria-label="Ampliar ilustración de planta seca"><div class="foto"><img id="seca" alt="Ilustración de un frasco hermético con hierba seca para infusión"></div></button>
+        <figcaption><strong>Planta seca para infusión</strong>Ilustración (no fotografía). El material seco debe conservar color verde pajizo, sin moho ni olor a humedad.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= USOS ================= -->
+<section id="usos">
+  <div class="contenedor">
+    <span class="etiqueta">Tradición y ciencia</span>
+    <h2>Propiedades y usos atribuidos</h2>
+    <p class="intro">Que una planta se use desde hace generaciones no demuestra que funcione ni que sea segura. Por eso cada tarjeta distingue ambos niveles.</p>
+    <div class="rejilla revelar">
+      <article class="tarjeta"><h3>❤️ Colesterol y triglicéridos</h3><span class="chip trad">Tradición</span><span class="chip pre">Evidencia preliminar</span><p>Es su uso más popular. Hay estudios en animales y un ensayo pequeño en personas combinándola con cuachalalate, con cambios modestos. No sustituye a las estatinas ni a otro tratamiento.</p></article>
+      <article class="tarjeta"><h3>🍃 Digestión</h3><span class="chip trad">Tradición</span><p>El cocimiento se ha usado contra dolor de estómago, diarrea y «bilis». No se identificaron ensayos clínicos que confirmen estos efectos.</p></article>
+      <article class="tarjeta"><h3>🟤 Vesícula y vías biliares</h3><span class="chip trad">Tradición</span><p>Se le atribuye ayudar con cálculos biliares. Sin respaldo clínico identificado; un cólico biliar, fiebre o piel amarilla requieren atención urgente.</p></article>
+      <article class="tarjeta"><h3>💧 Riñón y vías urinarias</h3><span class="chip trad">Tradición</span><p>En Michoacán se usa contra el «mal de orín»; en otras zonas, para molestias renales o de vejiga. No hay prueba de que trate infecciones ni disuelva piedras.</p></article>
+      <article class="tarjeta"><h3>🌬️ Tos y otros usos</h3><span class="chip trad">Tradición</span><p>Tos, tos ferina, fiebre, cólicos menstruales y lienzos sobre golpes. La tos ferina es una enfermedad grave que necesita atención médica.</p></article>
+      <article class="tarjeta"><h3>🩸 Glucosa e inflamación</h3><span class="chip trad">Tradición</span><span class="chip neg">Sin efecto en un estudio</span><p>Un extracto etanólico no redujo glucosa ni inflamación en ratones (UNAM, 2013). No debe usarse como tratamiento de diabetes o artritis.</p></article>
+    </div>
+
+    <h3 style="margin-top:3rem">Qué dicen algunos estudios</h3>
+    <div class="tabla-scroll revelar">
+      <table>
+        <thead><tr><th scope="col">Estudio</th><th scope="col">Modelo</th><th scope="col">Resultado y límites</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.scielo.org.mx/pdf/rmcf/v44n2/v44n2a7.pdf" target="_blank" rel="noopener">Carreón-Sánchez y col., 2013</a></td><td>Ratones; extracto etanólico</td><td>Sin efecto hipoglucemiante ni antiinflamatorio. Sin signos de toxicidad aguda con una dosis única, lo que no demuestra seguridad a largo plazo.</td></tr>
+          <tr><td>García Gómez y col., 2019 (citado en la <a href="https://www.ciencialatina.org/index.php/cienciala/article/download/24811/34940?inline=1" target="_blank" rel="noopener">revisión de 2026</a>)</td><td>Personas; té combinado con cuachalalate, un mes</td><td>Colesterol total 4.8 % menor. Al ser una mezcla, no se puede atribuir solo a la hierba del sapo.</td></tr>
+          <tr><td>Molina-Garza y col., 2014 (<a href="https://www.utep.edu/herbal-safety/hechos-herbarios/hojas-de-datos-a-base-de-hierbas/hierba-del-sapo.html" target="_blank" rel="noopener">ficha UTEP</a>)</td><td>Laboratorio (<i>in vitro</i>)</td><td>Actividad contra el parásito <i>Trypanosoma cruzi</i>. No significa que el té trate la enfermedad de Chagas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota"><b>En resumen:</b> la evidencia clínica y toxicológica es limitada y no existe una dosis segura y eficaz establecida.</p>
+  </div>
+</section>
+
+<!-- ================= PREPARACIÓN ================= -->
+<section id="preparacion" class="alt">
+  <div class="contenedor">
+    <span class="etiqueta">Guía práctica</span>
+    <h2>¿Cómo se usa?</h2>
+    <p class="intro">Antes de prepararla, revisa las <a href="#precauciones">precauciones</a> y consulta a tu médico, sobre todo si tomas medicamentos.</p>
+    <div class="pestanas" role="tablist" aria-label="Presentaciones">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">🫖 Infusión o cocimiento</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">💊 Extractos y cápsulas</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">🫙 Conservación</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <h3>Té de hierba del sapo (referencia popular para adultos)</h3>
+      <p><b>Proporción orientativa:</b> 1 cucharada sopera rasa de parte aérea seca y troceada (unos 3–5 g; el peso varía) por 1 litro de agua. No es una dosis validada clínicamente.</p>
+      <ol class="pasos">
+        <li><b>Verifica</b><br>Compra material identificado, limpio y sin moho.</li>
+        <li><b>Hierve</b><br>Lleva 1 litro de agua potable a ebullición y agrega la planta.</li>
+        <li><b>Cuece</b><br>Mantén a fuego bajo unos 5 minutos.</li>
+        <li><b>Reposa</b><br>Tapa, apaga y deja 10 minutos. Cuela bien para retirar espinas.</li>
+        <li><b>Consume</b><br>Tradicionalmente 1 taza hasta 3 veces al día. Empieza con menos y no aumentes la cantidad.</li>
+      </ol>
+      <p>Prepáralo el mismo día. No excedas el periodo indicado por tu profesional; una referencia herbolaria advierte no pasar de <b>8 semanas seguidas</b>, lo cual no significa que ese plazo sea seguro para todos. Suspende si hay malestar.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <h3>Productos comerciales</h3>
+      <ul>
+        <li><b>Extractos y tinturas:</b> líquidos obtenidos con alcohol, agua o mezclas. Su concentración cambia mucho entre marcas; algunos contienen alcohol.</li>
+        <li><b>Cápsulas:</b> planta molida o extracto seco. Una cápsula no equivale a una taza de té.</li>
+        <li><b>Mezclas:</b> pueden incluir otras plantas, como cuachalalate. Revisa todos los ingredientes.</li>
+      </ul>
+      <p class="nota">Sigue la etiqueta o la indicación profesional. Verifica fabricante, lote y caducidad; desconfía de promesas de «curar» y consulta las alertas sanitarias de COFEPRIS. No combines varias presentaciones.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <h3>Cómo guardar la planta seca</h3>
+      <ul>
+        <li>Asegúrate de que esté completamente seca antes de envasar.</li>
+        <li>Usa frascos herméticos, limpios y secos, de preferencia ámbar.</li>
+        <li>Guárdalos en un lugar fresco, lejos de la luz, el calor y la humedad.</li>
+        <li>Etiqueta con nombre científico, procedencia y fecha. Como regla práctica, usa antes de 12 meses.</li>
+        <li>Deséchala si hay moho, insectos u olor extraño. Mantenla fuera del alcance de niños.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRECAUCIONES ================= -->
+<section id="precauciones">
+  <div class="contenedor">
+    <span class="etiqueta">Lee antes de consumir</span>
+    <h2>⚠️ Precauciones, contraindicaciones e interacciones</h2>
+    <div class="banner" role="note">«Natural» no es sinónimo de inofensivo. No suspendas ni cambies tus medicamentos para usar esta planta.</div>
+    <div class="rejilla revelar">
+      <article class="tarjeta alerta"><h3>Quiénes deben evitarla</h3><ul>
+        <li><b>Embarazo:</b> se le atribuye capacidad de provocar contracciones uterinas.</li>
+        <li><b>Lactancia:</b> sin datos de seguridad.</li>
+        <li><b>Niñas, niños y adolescentes.</b></li>
+        <li><b>Enfermedad hepática o renal grave</b>, salvo supervisión médica estrecha.</li>
+        <li><b>Alergia</b> a la planta o a otras Apiaceae.</li>
+      </ul></article>
+      <article class="tarjeta alerta"><h3>Posibles interacciones</h3><p>Son precauciones teóricas; casi no se han estudiado.</p><ul>
+        <li><b>Hipolipemiantes</b> (estatinas, fibratos).</li>
+        <li><b>Anticoagulantes y antiagregantes</b> (warfarina, apixabán, aspirina).</li>
+        <li><b>Antidiabéticos e insulina.</b></li>
+        <li><b>Diuréticos, antihipertensivos y litio.</b></li>
+        <li><b>Antidepresivos IMAO:</b> aceites del género mostraron inhibición de MAO en laboratorio.</li>
+      </ul></article>
+      <article class="tarjeta alerta"><h3>Uso prudente</h3><ul>
+        <li>No la tomes de forma continua sin descansos ni consulta; una fuente advierte daño renal después de 8 semanas.</li>
+        <li>Informa a tu médico antes de una cirugía.</li>
+        <li>Se han descrito alergias en la piel; también puede haber heces más blandas.</li>
+      </ul></article>
+      <article class="tarjeta alerta"><h3>Busca atención urgente</h3><ul>
+        <li>Dificultad para respirar o hinchazón de cara o garganta.</li>
+        <li>Piel u ojos amarillos, dolor abdominal intenso.</li>
+        <li>Disminución marcada de la orina, sangrado inusual o desmayo.</li>
+      </ul><p><b>En México: 911.</b> Lleva el producto contigo.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ Y GLOSARIO ================= -->
+<section id="faq" class="alt">
+  <div class="contenedor">
+    <span class="etiqueta">Resolvemos dudas</span>
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <div class="item"><h3><button aria-expanded="false">¿A qué sabe?</button></h3><div class="respuesta"><div><p>Suele describirse como un sabor herbal, algo amargo y terroso. Cambia según la parte usada, la concentración y el origen.</p></div></div></div>
+      <div class="item"><h3><button aria-expanded="false">¿Cuánto tiempo se puede tomar?</button></h3><div class="respuesta"><div><p>No hay una duración segura demostrada. Una referencia herbolaria indica no superar 8 semanas consecutivas. Lo recomendable es acordar el plazo, los descansos y los análisis de control con tu médico.</p></div></div></div>
+      <div class="item"><h3><button aria-expanded="false">¿Es lo mismo que el cardo santo?</button></h3><div class="respuesta"><div><p>No. El cardo santo suele referirse en México a <i>Argemone mexicana</i> (Papaveraceae), con látex amarillo y flores de pétalos grandes. Los nombres comunes varían, así que revisa siempre el nombre científico.</p></div></div></div>
+      <div class="item"><h3><button aria-expanded="false">¿Dónde crece de forma silvestre?</button></h3><div class="respuesta"><div><p>En pastizales, matorrales, bosques de encino y pino y terrenos abandonados de varias regiones de México, y en el suroeste de Estados Unidos.</p></div></div></div>
+      <div class="item"><h3><button aria-expanded="false">¿Sirve para bajar de peso?</button></h3><div class="respuesta"><div><p>No hay evidencia sólida que lo demuestre. Evita productos que prometan adelgazar rápido.</p></div></div></div>
+      <div class="item"><h3><button aria-expanded="false">¿Puede reemplazar mi medicamento para el colesterol?</button></h3><div class="respuesta"><div><p>No. La evidencia es preliminar. Suspender un tratamiento aumenta el riesgo cardiovascular.</p></div></div></div>
+    </div>
+
+    <h2 style="margin-top:3.5rem">Glosario breve</h2>
+    <dl class="revelar">
+      <div><dt>Bráctea</dt><dd>Hoja modificada que acompaña a una flor o inflorescencia.</dd></div>
+      <div><dt>Cabezuela</dt><dd>Conjunto compacto de flores pequeñas que parece una sola.</dd></div>
+      <div><dt>Caulinar</dt><dd>Que nace en el tallo.</dd></div>
+      <div><dt>Basal</dt><dd>Que nace en la base de la planta.</dd></div>
+      <div><dt>Decocción</dt><dd>Preparación en la que la planta se hierve en agua.</dd></div>
+      <div><dt>Infusión</dt><dd>Reposo de la planta en agua caliente.</dd></div>
+      <div><dt>Hipolipemiante</dt><dd>Que reduce grasas en la sangre.</dd></div>
+      <div><dt><i>In vitro</i></dt><dd>Ensayo en laboratorio, fuera de un ser vivo.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<!-- ================= PIE ================= -->
+<footer id="referencias">
+  <div class="contenedor">
+    <div class="rejilla">
+      <div><h3>❋ Hierba del Sapo</h3><p>Guía educativa para valorar la herbolaria mexicana con curiosidad y responsabilidad.</p></div>
+      <div><h3>Navegación</h3><ul>
+        <li><a href="#ficha">Ficha botánica</a></li><li><a href="#galeria">Galería</a></li><li><a href="#usos">Usos y evidencia</a></li><li><a href="#preparacion">Preparación</a></li><li><a href="#precauciones">Precauciones</a></li><li><a href="#faq">Preguntas y glosario</a></li>
+      </ul></div>
+      <div><h3>Referencias</h3><ul>
+        <li><a href="https://powo.science.kew.org/taxon/841835-1" target="_blank" rel="noopener">Kew: Plants of the World Online</a></li>
+        <li><a href="https://efloramex.ib.unam.mx/cdm_dataportal/taxon/a8523d13-386a-423a-838a-62da4505308c" target="_blank" rel="noopener">eFloraMex, UNAM</a></li>
+        <li><a href="https://inecol.repositorioinstitucional.mx/jspui/bitstream/1005/591/1/ABM_103.2013.1198.pdf" target="_blank" rel="noopener">García-Ruiz (2013), género <i>Eryngium</i> en Michoacán</a></li>
+        <li><a href="https://es.wikipedia.org/wiki/Eryngium_heterophyllum" target="_blank" rel="noopener">Wikipedia: usos recopilados</a></li>
+        <li><a href="https://www.utep.edu/herbal-safety/hechos-herbarios/hojas-de-datos-a-base-de-hierbas/hierba-del-sapo.html" target="_blank" rel="noopener">UTEP: seguridad herbolaria</a></li>
+        <li><a href="https://www.scielo.org.mx/pdf/rmcf/v44n2/v44n2a7.pdf" target="_blank" rel="noopener">Rev. Mex. Cienc. Farm. 44(2), 2013</a></li>
+        <li><a href="https://www.ciencialatina.org/index.php/cienciala/article/download/24811/34940?inline=1" target="_blank" rel="noopener">Guevara Aburto y col. (2026), revisión</a></li>
+      </ul></div>
+    </div>
+    <p class="aviso"><b>Aviso legal y médico:</b> esta información tiene fines exclusivamente educativos. No constituye diagnóstico, receta ni recomendación terapéutica y no sustituye la consulta ni el tratamiento de un profesional de la salud.</p>
+    <p>© 2026 · Guía Hierba del Sapo · Las imágenes pertenecen a sus autores según la licencia indicada en Wikimedia Commons.</p>
+  </div>
+</footer>
+
+<!-- ================= VISOR ================= -->
+<div id="visor" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+  <button id="cerrar" aria-label="Cerrar">×</button>
+  <button id="ant" aria-label="Imagen anterior">‹</button>
+  <img id="visorImg" alt="">
+  <p id="visorTexto" aria-live="polite"></p>
+  <button id="sig" aria-label="Imagen siguiente">›</button>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  document.body.classList.replace('no-js', 'js');
+
+  /* ---- Respaldo de imágenes (equivalente a onerror) ---- */
+  $$('.foto img').forEach(img => {
+    const fallo = () => img.parentElement.classList.add('sin-imagen');
+    img.addEventListener('error', fallo);
+    if (img.getAttribute('src') && img.complete && !img.naturalWidth) fallo();
+  });
+
+  /* ---- Ilustración propia de la planta seca (SVG integrado) ---- */
+  const ramas = [[150,150],[200,120],[250,160],[175,205],[230,215]].map(([x,y]) =>
+    `<path d="M200 390Q${x} 300 ${x} ${y}" stroke="#8a6a3b" stroke-width="5" fill="none"/>` +
+    `<path d="M${x} ${y-30}l8 18 20-8-11 18 17 12-22 2-12 22-12-22-22-2 17-12-11-18 20 8z" fill="#b9a874"/>` +
+    `<circle cx="${x}" cy="${y}" r="10" fill="#7d7a4f"/>`).join('');
+  $('#seca').src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 533"><rect width="400" height="533" fill="#efe3c8"/>` +
+    `<rect x="75" y="75" width="250" height="400" rx="36" fill="#fff" fill-opacity=".55" stroke="#2f5a3f" stroke-width="5"/>` +
+    ramas + `<rect x="105" y="40" width="190" height="42" rx="8" fill="#8a4f2d"/>` +
+    `<rect x="115" y="385" width="170" height="55" rx="6" fill="#fbf8f1"/><text x="200" y="420" text-anchor="middle" font-family="Georgia" font-size="19" fill="#1f3d2b">Hierba del sapo</text></svg>`);
+
+  /* ---- Menú móvil ---- */
+  const btn = $('#menuBtn'), menu = $('#menu');
+  const ponerMenu = abierto => {
+    menu.classList.toggle('abierto', abierto);
+    btn.setAttribute('aria-expanded', abierto);
+    btn.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+  };
+  btn.addEventListener('click', () => ponerMenu(!menu.classList.contains('abierto')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) ponerMenu(false); });
+
+  /* ---- Enlace activo según la sección visible ---- */
+  const marcar = () => {
+    let actual = 'inicio';
+    $$('main section, footer').forEach(s => { if (s.getBoundingClientRect().top < 140) actual = s.id; });
+    $$('#menu a').forEach(a => a.classList.toggle('activo', a.hash === '#' + actual));
+  };
+  addEventListener('scroll', marcar, { passive: true }); marcar();
+
+  /* ---- Animaciones al desplazarse ---- */
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    }), { threshold: 0.05 });
+    $$('.revelar').forEach(el => obs.observe(el));
+  } else $$('.revelar').forEach(el => el.classList.add('visible'));
+
+  /* ---- Visor de imágenes (lightbox) ---- */
+  const figuras = $$('.galeria figure'), visor = $('#visor');
+  let indice = 0, origen = null;
+  const mostrar = i => {
+    indice = (i + figuras.length) % figuras.length;
+    const f = figuras[indice], img = f.querySelector('img');
+    const falla = img.parentElement.classList.contains('sin-imagen');
+    $('#visorImg').hidden = falla;
+    $('#visorImg').src = img.src.replace('width=800', 'width=1600');
+    $('#visorImg').alt = img.alt;
+    $('#visorTexto').textContent = (falla ? 'Imagen no disponible. ' : '') +
+      f.querySelector('strong').textContent + ' (' + (indice + 1) + '/' + figuras.length + ')';
+  };
+  const cerrar = () => { visor.classList.remove('abierto'); document.body.style.overflow = ''; origen?.focus(); };
+  figuras.forEach((f, i) => f.querySelector('button').addEventListener('click', e => {
+    origen = e.currentTarget; mostrar(i); visor.classList.add('abierto');
+    document.body.style.overflow = 'hidden'; $('#cerrar').focus();
+  }));
+  $('#cerrar').onclick = cerrar;
+  $('#ant').onclick = () => mostrar(indice - 1);
+  $('#sig').onclick = () => mostrar(indice + 1);
+  visor.addEventListener('click', e => { if (e.target === visor) cerrar(); });
+  let toqueX = 0;
+  visor.addEventListener('touchstart', e => toqueX = e.changedTouches[0].clientX, { passive: true });
+  visor.addEventListener('touchend', e => {
+    const d = e.changedTouches[0].clientX - toqueX;
+    if (Math.abs(d) > 60) mostrar(indice + (d < 0 ? 1 : -1));
+  });
+  addEventListener('keydown', e => {
+    if (!visor.classList.contains('abierto')) { if (e.key === 'Escape') ponerMenu(false); return; }
+    if (e.key === 'Escape') cerrar();
+    if (e.key === 'ArrowLeft') mostrar(indice - 1);
+    if (e.key === 'ArrowRight') mostrar(indice + 1);
+    if (e.key === 'Tab') { // mantiene el foco dentro del visor
+      e.preventDefault();
+      const b = [$('#cerrar'), $('#ant'), $('#sig')];
+      b[(b.indexOf(document.activeElement) + (e.shiftKey ? 2 : 1)) % 3].focus();
+    }
+  });
+
+  /* ---- Pestañas ---- */
+  const tabs = $$('[role="tab"]');
+  const activar = t => tabs.forEach(x => {
+    const si = x === t;
+    x.setAttribute('aria-selected', si); x.tabIndex = si ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !si;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => activar(t));
+    t.addEventListener('keydown', e => {
+      const paso = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!paso) return;
+      const n = tabs[(i + paso + tabs.length) % tabs.length];
+      activar(n); n.focus();
+    });
+  });
+
+  /* ---- Acordeón de preguntas ---- */
+  $$('.item button').forEach(b => b.addEventListener('click', () => {
+    const abierto = b.closest('.item').classList.toggle('abierto');
+    b.setAttribute('aria-expanded', abierto);
+  }));
+})();
+</script>
+</body>
+</html>
